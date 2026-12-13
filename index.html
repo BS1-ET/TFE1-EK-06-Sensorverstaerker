@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFE 1 · EK · Sensorverstärker – Entwicklungsakte</title>
+<style>
+:root{--rot:#C62828;--akz:#5d4037;--dunkel:#222;--grau:#666;--hell:#f5f5f5;--gruen:#2e7d32;--blau:#1565c0;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dunkel);background:#fafafa;line-height:1.45}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;background:#fff;border-bottom:3px solid var(--rot)}
+header img{height:58px}
+header .t small{color:var(--rot);font-weight:bold;font-size:.8rem;display:block}
+header h1{margin:2px 0 0;font-size:1.35rem}
+main{max-width:1080px;margin:0 auto;padding:18px}
+.intro{background:#fff;border-left:5px solid var(--akz);padding:12px 16px;margin-bottom:18px}
+.ki{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:8px 12px;font-size:.85rem;margin:10px 0}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.layout-karte .board{grid-template-columns:repeat(4,1fr)}
+.layout-kanban .board{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.board,.layout-karte .board,.layout-kanban .board{grid-template-columns:1fr}}
+.st{background:#fff;border:2px solid #ddd;border-radius:14px;padding:16px 14px 30px;position:relative;min-height:170px}
+.layout-karte .st{border-radius:50% 50% 14px 14px / 30px 30px 14px 14px}
+.layout-pass .st{border-style:dashed}
+.layout-mappe .st{border-radius:4px 14px 14px 14px;border-top:10px solid var(--akz)}
+.layout-laborbuch .st{background:repeating-linear-gradient(#fff,#fff 23px,#e3f2fd 24px)}
+.st h2{margin:0 0 6px;font-size:1.05rem}
+.st .nr{position:absolute;top:-13px;left:14px;background:var(--akz);color:#fff;border-radius:50%;min-width:28px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.st .tag{position:absolute;top:-11px;right:12px;background:#fff;border:1px solid var(--akz);color:var(--akz);border-radius:10px;font-size:.72rem;padding:1px 8px}
+.st.locked{opacity:.5;filter:grayscale(1)}
+.st.locked a,.st.locked button,.st.locked input{pointer-events:none}
+.st.locked::after{content:"🔒 gesperrt – erst den Test davor bestehen";position:absolute;bottom:8px;left:14px;font-size:.78rem;color:var(--grau)}
+.st.done{border-color:var(--gruen)}
+.st ul{margin:6px 0 0;padding-left:18px}
+.st a{color:var(--blau)}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:10px;background:var(--hell);margin-top:6px}
+.badge.ok{background:#e8f5e9;color:var(--gruen);font-weight:bold}
+.stempel{display:block;margin-top:8px;font-size:.85rem}
+button{background:var(--akz);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:.95rem;cursor:pointer;margin:2px 0}
+button.sek{background:#555}
+#quiz{display:none;background:#fff;border:2px solid var(--akz);border-radius:14px;padding:18px;margin-top:18px}
+.frage{border-bottom:1px solid #eee;padding:10px 0}
+.frage label{display:block;margin:3px 0;cursor:pointer}
+.fb{margin-top:6px;font-size:.9rem;padding:6px 10px;border-radius:6px;display:none}
+.fb.r{background:#e8f5e9;display:block}.fb.f{background:#ffebee;display:block}
+.koord{font-size:.75rem;color:var(--grau)}
+table.ausw,table.t{border-collapse:collapse;margin-top:10px}
+table.ausw td,table.ausw th,table.t td,table.t th{border:1px solid #ccc;padding:4px 10px;font-size:.9rem;text-align:left}
+input[type=text]{width:130px;padding:4px}
+.extra{background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px 18px;margin-top:18px}
+footer{max-width:1080px;margin:20px auto;padding:8px 18px;border-top:1px solid #ccc;color:var(--grau);font-size:.75rem;display:flex;justify-content:space-between}
+</style>
+</head>
+<body class="layout-mappe">
+<header>
+  <img src="logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth – Fahrzeugtechnik und Elektromobilität">
+  <div class="t"><small>EK · LG 3 · TFE 1</small><h1>Auftrag 27-118: Messkanal Körperschall – Entwicklungsakte</h1></div>
+</header>
+<main>
+<div class="intro"><b>Ihr Auftrag:</b> Die Prüftechnik Fichtelgebirge GmbH entwickelt für den Motorenprüfstand MP-4 einen Verstärker für einen Körperschallsensor. Arbeiten Sie die Register der Akte nach der vollständigen Handlung ab: Informieren → Planen → Entscheiden (Freigabegespräch) → Durchführen → Kontrollieren (Abnahme) → Bewerten. Register 3 öffnet nach dem Test „Informieren“ (ab 80 %). <a target="_blank" rel="noopener" href="pdf/590_EK_Hilfekarten_27.pdf">Hilfekarten H1–H7</a> · Teamarbeit: <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#teamarbeit">Methodenblatt</a></div>
+<div class="ki"><b>Hinweis zu KI-Werkzeugen:</b> Geben Sie in KI-Werkzeugen keine personenbezogenen Daten ein (Namen, Fotos von Personen, Noten). Prüfen Sie jede KI-Antwort mit Infoblatt, Tabellenbuch oder Messung – die Verantwortung für Ihr Ergebnis bleibt bei Ihnen.</div>
+<div class="board">
+<div class="st" id="r1"><div class="nr">1</div><div class="tag">Auftrag</div><h2>Kundenauftrag und Lastenheft</h2><ul><li><a target="_blank" rel="noopener" href="pdf/510_EK_Leitsituation-Sensorverstaerker_27.pdf">Auftrag 27-118, Lastenheft, Leittext</a></li><li>Rollen festlegen: Projektleitung · Berechnung · Aufbau und Messung</li></ul><label class="stempel"><input type="checkbox" id="c_r1" onchange="stempel('r1')"> Rollen verteilt</label></div>
+<div class="st" id="r2"><div class="nr">2</div><div class="tag">Woche 25</div><h2>Informieren</h2><ul><li><a target="_blank" rel="noopener" href="pdf/520_EK_Infoblatt-Verstaerkergrundschaltungen_27.pdf">Infoblatt Grundschaltungen und Kenngrößen</a></li><li><a target="_blank" rel="noopener" href="pdf/521_EK_Leittext-Informieren_27.pdf">Leittext Phase 1</a></li></ul><p><button onclick="starte('t1')">Test Informieren</button></p><span class="badge" id="b_t1">noch nicht bestanden</span></div>
+<div class="st locked" id="r3"><div class="nr">3</div><div class="tag">Woche 26</div><h2>Planen und Entscheiden</h2><ul><li><a target="_blank" rel="noopener" href="pdf/530_EK_Infoblatt-Emitterschaltung-dimensionieren_27.pdf">Infoblatt Emitterschaltung dimensionieren</a></li><li><a target="_blank" rel="noopener" href="pdf/531_EK_Entwurfsblatt-Planen-Entscheiden_27.pdf">Entwurfsblatt</a></li><li><a target="_blank" rel="noopener" href="https://www.falstad.com/circuit/">Falstad-Simulator</a></li></ul><label class="stempel"><input type="checkbox" id="c_r3" onchange="stempel('r3')"> Freigabe erteilt (Lehrkraft)</label></div>
+<div class="st" id="r4"><div class="nr">4</div><div class="tag">Woche 27</div><h2>Durchführen</h2><ul><li><a target="_blank" rel="noopener" href="pdf/541_EK_Labor-Funktionsmuster_27.pdf">Labor Teil A–C: Arbeitspunkt, v<sub>u</sub>, r<sub>e</sub>, r<sub>a</sub></a></li></ul><label class="stempel"><input type="checkbox" id="c_r4" onchange="stempel('r4')"> Muster aufgebaut, Teil A–C gemessen</label></div>
+<div class="st" id="r5"><div class="nr">5</div><div class="tag">Woche 28</div><h2>Kontrollieren</h2><ul><li><a target="_blank" rel="noopener" href="pdf/541_EK_Labor-Funktionsmuster_27.pdf">Labor Teil D–F: Frequenzgang, Vergleich, Übersteuerung</a></li><li>Nachweis-Tabelle unten ausfüllen</li></ul><label class="stempel"><input type="checkbox" id="c_r5" onchange="stempel('r5')"> Abnahme bestanden (Lehrkraft)</label></div>
+<div class="st" id="r6"><div class="nr">6</div><div class="tag">Woche 28</div><h2>Bewerten</h2><ul><li><a target="_blank" rel="noopener" href="pdf/551_EK_Bewerten-Entwicklungsbericht_27.pdf">Entwicklungsbericht und Übungen</a></li><li><a target="_blank" rel="noopener" href="pdf/591_EK_Punktmatrix_27.pdf">Punktmatrix</a></li></ul><p><button onclick="starte('t2')">Test Bewerten</button></p><span class="badge" id="b_t2">noch nicht bestanden</span></div>
+</div>
+<div id="quiz"></div>
+<div class="extra"><h2>Nachweis gegen das Lastenheft (Ihre Messwerte)</h2>
+<p>Tragen Sie Ihre Messwerte aus Labor 541 ein. Die Seite prüft gegen die Anforderungen L2–L6 und speichert die Werte in diesem Browser.</p>
+<table class="t"><tr><th>Anforderung</th><th>Sollwert</th><th>Ihr Messwert</th><th>erfüllt?</th></tr>
+<tr><td>L2/L4 v<sub>u</sub> mit 10 kΩ Last</td><td>90 … 110</td><td><input type="text" id="m_vu" oninput="pruefe()"></td><td id="e_vu">–</td></tr>
+<tr><td>L3 Eingangswiderstand r<sub>e</sub> in kΩ</td><td>≥ 5</td><td><input type="text" id="m_re" oninput="pruefe()"></td><td id="e_re">–</td></tr>
+<tr><td>L5 untere Grenzfrequenz f<sub>u</sub> in Hz</td><td>≤ 3000 (mit Reserve: ≤ 1000)</td><td><input type="text" id="m_fu" oninput="pruefe()"></td><td id="e_fu">–</td></tr>
+<tr><td>L6 Stromaufnahme in mA</td><td>≤ 20</td><td><input type="text" id="m_i" oninput="pruefe()"></td><td id="e_i">–</td></tr></table>
+<p class="koord">Screenshot dieser Tabelle in den Entwicklungsbericht übernehmen.</p></div>
+</main>
+<footer><span>EK · LG 3 · Sensorverstärker · Entwicklungsakte · zu LS EK 6</span><span>TFE1_EK_index-28</span></footer>
+<script>
+const K="tfe1ek6_", TESTS={"t1": {"titel": "Test Informieren (ab 80 % bestanden)", "gate": true, "fragen": [{"k": "IA1", "t": "Wie viel dB entsprechen v_u = 1000?", "num": 60, "tol": 0.1, "u": "dB", "e": "20 · lg 1000 = 60 dB."}, {"k": "IA1", "t": "Eine Kette hat 32 dB und −1 dB. Gesamtverstärkung in dB?", "num": 31, "tol": 0.1, "u": "dB", "e": "dB werden addiert: 31 dB."}, {"k": "IA2", "t": "Welche Grundschaltung invertiert das Signal (180°)?", "o": ["Emitterschaltung", "Kollektorschaltung", "Basisschaltung"], "r": [0], "e": "Nur die Emitterschaltung dreht die Phase um 180°."}, {"k": "IA2", "t": "Welche Grundschaltung eignet sich als Impedanzwandler?", "o": ["Emitterschaltung", "Kollektorschaltung", "Basisschaltung"], "r": [1], "e": "Großes r_e, kleines r_a, v_u ≈ 1."}, {"k": "IA3", "t": "Quelle 300 Ω, Verstärker r_e = 2,7 kΩ. Welcher Anteil der Quellspannung kommt an (in %)?", "num": 90, "tol": 0.5, "u": "%", "e": "2,7 / 3,0 = 0,9 → 90 %."}, {"k": "IA1", "t": "Was bedeutet die untere Grenzfrequenz f_u?", "o": ["Ab dort ist v_u null.", "Dort ist v_u um 3 dB (auf 70,7 %) gesunken.", "Dort ist v_u am größten.", "Frequenz, ab der verzerrt wird."], "r": [1], "e": "Grenzfrequenz: −3 dB."}]}, "t2": {"titel": "Test Bewerten (ab 80 % bestanden)", "gate": true, "fragen": [{"k": "IA3", "t": "I_C = 2 mA. Wie groß ist r_e' = U_T / I_C in Ω (U_T = 26 mV)?", "num": 13, "tol": 0.2, "u": "Ω", "e": "26 mV / 2 mA = 13 Ω."}, {"k": "IA3", "t": "R_C = 3,9 kΩ, r_e' = 13 Ω, R_E1 = 27 Ω. Spannungsverstärkung (Betrag)?", "num": 97.5, "tol": 1, "e": "3900 / (13 + 27) = 97,5."}, {"k": "IA3", "t": "Dieselbe Stufe treibt direkt 3,9 kΩ Last. Neue Verstärkung?", "num": 48.8, "tol": 0.5, "e": "R_C ∥ R_L = 1,95 kΩ → 1950 / 40 = 48,8 (halbiert!)."}, {"k": "IC3", "t": "Was verbessert ein nicht überbrückter Emitterwiderstand R_E1?", "o": ["größeres v_u", "stabileres v_u und größeres r_e", "kleineres r_e", "höhere Stromaufnahme"], "r": [1], "e": "Gegenkopplung: v_u ≈ R_C / (r_e' + R_E1), unabhängiger von β und Temperatur; r_e steigt."}, {"k": "IC2", "t": "Messung: u_a1 = 1,8 V ohne, u_a2 = 1,2 V mit R_V = 4,7 kΩ vor dem Eingang. r_e in kΩ?", "num": 9.4, "tol": 0.1, "u": "kΩ", "e": "r_e = 4,7 kΩ · 1,2 / 0,6 = 9,4 kΩ."}, {"k": "IA3", "t": "Emitterkondensator: wirksamer Widerstand 50 Ω, f_u soll ≤ 300 Hz sein. Mindestkapazität in µF?", "num": 10.6, "tol": 0.3, "u": "µF", "e": "C = 1 / (2π · 50 Ω · 300 Hz) = 10,6 µF → 22 µF (E6)."}]}}, ST=[{"id": "r1", "lock": null, "test": null}, {"id": "r2", "lock": null, "test": "t1"}, {"id": "r3", "lock": "t1", "test": null}, {"id": "r4", "lock": null, "test": null}, {"id": "r5", "lock": null, "test": null}, {"id": "r6", "lock": null, "test": "t2"}];
+function lies(k){try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}}
+function schreib(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+function stand(){
+  for(const id in TESTS){const r=lies(id);const b=document.getElementById('b_'+id);if(!b)continue;
+    if(r){b.textContent=(TESTS[id].gate?(r.p>=80?'bestanden':'nicht bestanden')+' – ':'bearbeitet – ')+r.p+' %';if(!TESTS[id].gate||r.p>=80)b.classList.add('ok');}}
+  for(const s of ST){const el=document.getElementById(s.id);if(!el)continue;
+    if(s.lock){const r=lies(s.lock);if(r&&r.p>=80)el.classList.remove('locked');else el.classList.add('locked');}
+    let fertig=false;if(s.test){const r=lies(s.test);fertig=r&&(r.p>=80||!TESTS[s.test].gate);}
+    const c=document.getElementById('c_'+s.id);if(c){c.checked=!!lies('c_'+s.id);if(c.checked)fertig=true;}
+    el.classList.toggle('done',!!fertig);}
+}
+function stempel(id){schreib('c_'+id,document.getElementById('c_'+id).checked);stand();}
+function starte(id){
+  const s=ST.find(x=>x.test===id);if(s){const el=document.getElementById(s.id);if(el&&el.classList.contains('locked'))return;}
+  const T=TESTS[id],q=document.getElementById('quiz');let h='<h2>'+T.titel+'</h2>';
+  T.fragen.forEach((f,i)=>{h+='<div class="frage"><b>'+(i+1)+'. '+f.t+'</b> <span class="koord">('+f.k+')</span><br>';
+    if(f.num!==undefined)h+='<input type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl, z. B. 12,5" id="f'+i+'"> '+(f.u||'');
+    else f.o.forEach((o,j)=>h+='<label><input type="'+(f.multi?'checkbox':'radio')+'" name="f'+i+'" value="'+j+'"> '+o+'</label>');
+    h+='<div class="fb" id="fb'+i+'"></div></div>';});
+  h+='<p><button onclick="werte(\''+id+'\')">Auswerten</button> <button class="sek" onclick="document.getElementById(\'quiz\').style.display=\'none\'">Schließen</button></p><div id="erg"></div>';
+  q.innerHTML=h;q.style.display='block';q.scrollIntoView({behavior:'smooth'});
+}
+function werte(id){
+  const T=TESTS[id];let ok=0;const k={};
+  T.fragen.forEach((f,i)=>{let r;
+    if(f.num!==undefined){const v=parseFloat((document.getElementById('f'+i).value||'').replace(',','.'));r=!isNaN(v)&&Math.abs(v-f.num)<=f.tol;}
+    else{const sel=[...document.querySelectorAll('input[name=f'+i+']:checked')].map(x=>+x.value).sort().join();r=sel===f.r.slice().sort().join();}
+    if(r)ok++;k[f.k]=k[f.k]||[0,0];k[f.k][1]++;if(r)k[f.k][0]++;
+    const fb=document.getElementById('fb'+i);fb.className='fb '+(r?'r':'f');fb.textContent=(r?'Richtig. ':'Nicht richtig. ')+f.e;});
+  const p=Math.round(ok/T.fragen.length*100);const alt=lies(id);if(!alt||p>=alt.p)schreib(id,{p:p,t:Date.now()});
+  let h='<p><b>Ergebnis: '+ok+' von '+T.fragen.length+' ('+p+' %)'+(T.gate?(p>=80?' – bestanden.':' – noch nicht bestanden. Fehler nacharbeiten und erneut versuchen.'):'')+'</b></p>';
+  h+='<table class="ausw"><tr><th>Koordinate</th><th>richtig</th></tr>';for(const x in k)h+='<tr><td>'+x+'</td><td>'+k[x][0]+' / '+k[x][1]+'</td></tr>';h+='</table>';
+  document.getElementById('erg').innerHTML=h;stand();
+}
+function zahl(id){return parseFloat((document.getElementById(id).value||'').replace(',','.'))}
+function setz(id,ok){const e=document.getElementById('e_'+id);e.textContent=isNaN(ok)?'–':(ok?'✔ erfüllt':'✘ nicht erfüllt');e.style.color=ok?'#2e7d32':'#c62828'}
+function pruefe(){const v={vu:zahl('m_vu'),re:zahl('m_re'),fu:zahl('m_fu'),i:zahl('m_i')};schreib('mess',v);
+ setz('vu',isNaN(v.vu)?NaN:(v.vu>=90&&v.vu<=110));setz('re',isNaN(v.re)?NaN:v.re>=5);setz('fu',isNaN(v.fu)?NaN:v.fu<=3000);setz('i',isNaN(v.i)?NaN:v.i<=20)}
+(function(){const v=lies('mess');if(v){for(const k in v){const e=document.getElementById('m_'+k);if(e&&v[k]!==null&&!isNaN(v[k]))e.value=String(v[k]).replace('.',',')}}pruefe()})();
+stand();
+</script>
+</body>
+</html>
